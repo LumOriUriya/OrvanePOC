@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-motion="on">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <title>ORVANE</title>
+  <script>
+    // language + direction + motion before first paint
+    (function () {
+      var L = ["he", "en", "ru", "ar"], q = new URLSearchParams(location.search).get("lang"), s = null, l = null;
+      try { s = localStorage.getItem("siteLang"); } catch (e) {}
+      if (L.indexOf(q) > -1) { l = q; try { localStorage.setItem("siteLang", q); } catch (e) {} }
+      else if (L.indexOf(s) > -1) l = s;
+      else { (navigator.languages || [navigator.language || ""]).some(function (x) { x = String(x).slice(0, 2).toLowerCase(); if (x === "iw") x = "he"; if (L.indexOf(x) > -1) { l = x; return true; } }); }
+      l = l || "en";
+      var h = document.documentElement; h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
+      var m = null; try { m = localStorage.getItem("siteMotion"); } catch (e) {}
+      if (m !== "on" && m !== "off") m = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+      h.dataset.motion = m;
+      var F = { en: ["Cormorant-500-latin", "InterTight-400-latin"], ru: ["Cormorant-500-cyrillic", "InterTight-400-cyrillic"], he: ["FrankRuhlLibre-400-hebrew", "Heebo-400-hebrew"], ar: ["Amiri-400-arabic", "NotoSansArabic-400-arabic"] }[l];
+      F.forEach(function (f) { var k = document.createElement("link"); k.rel = "preload"; k.as = "font"; k.type = "font/woff2"; k.crossOrigin = "anonymous"; k.href = "fonts/" + f + ".woff2"; document.head.appendChild(k); });
+    })();
+  </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261218a" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
+</head>
+<body data-page="privacy" data-doc="priv">
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <header class="hdr solid">
+    <a class="wordmark" href="./" lang="en" dir="ltr" aria-label="ORVANE">ORVANE</a>
+    <div class="tools">
+      <label class="lang"><span class="sr" data-t="langLabel">Language</span>
+        <select id="langSel" class="lang-sel">
+          <option value="he" lang="he">עברית</option><option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="doc">
+    <a class="back" href="./" data-t="back">Back to the site</a>
+    <h1 data-t="priv_h"></h1>
+    <div id="docBody"></div>
+  </main>
+  <footer class="ftr">
+    <p class="wordmark f-mark" lang="en" dir="ltr">ORVANE</p>
+    <p class="f-demo" data-t="foot_demo"></p>
+    <ul class="f-links">
+      <li><a href="accessibility.html" data-t="foot_a11y">Accessibility statement</a></li>
+      <li><a href="privacy.html" data-t="foot_privacy">Privacy</a></li>
+    </ul>
+  </footer>
+  <script src="data.js?v=20261218a"></script>
+  <script src="i18n.js?v=20261218a"></script>
+  <script src="doc.js?v=20261218a"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- anti-clickjacking: the admin page refuses to work inside another site's frame (GitHub Pages cannot send frame-ancestors) -->
+  <style id="antiClickjack">html{display:none !important}</style>
+  <script>if (self === top) { document.getElementById("antiClickjack").remove(); } else { top.location = self.location; }</script>
+  <title>ניהול ORVANE | Lumou</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261218a" />
+  <link rel="stylesheet" href="admin.css?v=20261218a" />
+  <style>
+    .tabs { display: flex; gap: .5rem; }
+    .res { display: grid; gap: .6rem; }
+    .res-row { background: var(--panel); border: 1px solid var(--line); padding: .9rem 1.1rem; display: grid; grid-template-columns: 1.2fr 1.4fr .8fr 1fr; gap: .4rem 1rem; align-items: start; }
+    .res-row p { margin: 0; }
+    .res-row .msg-t { grid-column: 1 / -1; color: var(--muted); white-space: pre-wrap; }
+    .res-row time { color: var(--muted); font-size: .85rem; }
+    .sw-prev { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-inline-end: .4rem; border: 1px solid var(--line); }
+    .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; display: block; }
+    @media (max-width: 720px) { .res-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="login" id="loginView" hidden>
+    <div class="login-card">
+      <p class="brand" lang="en" dir="ltr">ORVANE</p>
+      <h1>ניהול האתר</h1>
+      <p class="muted">הכניסה מותרת רק לחשבון הניהול המורשה.</p>
+      <button class="btn btn-google" id="googleBtn" type="button">
+        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        התחברות עם Google
+      </button>
+      <p class="msg" id="loginMsg" role="status"></p>
+      <p><a class="link" href="./">חזרה לאתר</a></p>
+    </div>
+  </section>
+
+  <section class="app" id="appView" hidden>
+    <header class="top">
+      <div class="brand-row"><p class="brand" lang="en" dir="ltr">ORVANE</p><h1 class="top-title muted">ניהול האתר</h1></div>
+      <nav class="tabs" aria-label="אזורי ניהול">
+        <button class="shop-tab on" type="button" data-tab="products" aria-pressed="true">חוגות</button>
+        <button class="shop-tab" type="button" data-tab="res" aria-pressed="false">בקשות צפייה</button>
+      </nav>
+      <div class="top-end">
+        <a class="link" href="./" target="_blank" rel="noopener">לצפייה באתר ↗</a>
+        <button class="link" id="logoutBtn" type="button">יציאה</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="productsTab">
+        <div class="bar">
+          <div><h2>חוגות, רצועות ומחירים</h2><p class="muted" id="countLine"></p></div>
+          <div class="bar-btns">
+            <button class="btn btn-line" id="settingsBtn" type="button">הגדרות אתר</button>
+            <button class="btn btn-gold" id="addBtn" type="button">+ חוגה חדשה</button>
+          </div>
+        </div>
+        <p class="sr" id="listStatus" role="status" aria-live="polite"></p>
+        <div class="grid" id="list"></div>
+      </div>
+      <div id="resTab" hidden>
+        <div class="bar"><div><h2>בקשות צפייה</h2><p class="muted" id="resCount"></p></div></div>
+        <div class="res" id="resList"></div>
+      </div>
+    </main>
+  </section>
+
+  <dialog class="dlg" id="editDlg" aria-labelledby="editTitle">
+    <form id="editForm" method="dialog">
+      <h3 id="editTitle">חוגה</h3>
+      <div class="edit-grid">
+        <div>
+          <img class="thumb" id="f_thumb" alt="" />
+          <label style="margin-top:.8rem">תמונה (16:9, לפחות 3840 פיקסלים)<input id="f_file" type="file" accept="image/webp,image/jpeg,image/png" /></label>
+          <p class="muted" style="font-size:.8rem">w4 / w6 / w7 הן התמונות המובנות של האתר.</p>
+        </div>
+        <div class="fields">
+          <div class="two">
+            <label>מזהה (באנגלית)<input id="f_slug" dir="ltr" required pattern="[a-z0-9-]+" /></label>
+            <label>מחיר (₪, כולל מע״מ)<input id="f_price" type="number" min="0" step="1" required /></label>
+          </div>
+          <div class="two">
+            <label>צבע החוגה (מילוי)<input id="f_dial" type="color" /></label>
+            <label>צבע לטקסט (קריא על שחור)<input id="f_text" type="color" /></label>
+          </div>
+          <label>סדר הצגה<input id="f_sort" type="number" step="1" /></label>
+          <fieldset class="langs"><legend>שם החוגה</legend>
+            <label>עברית<input id="f_name_he" /></label><label>English<input id="f_name_en" dir="ltr" /></label>
+            <label>Русский<input id="f_name_ru" dir="ltr" /></label><label>العربية<input id="f_name_ar" dir="rtl" /></label>
+          </fieldset>
+          <fieldset class="langs"><legend>רצועה</legend>
+            <label>עברית<input id="f_strap_he" /></label><label>English<input id="f_strap_en" dir="ltr" /></label>
+            <label>Русский<input id="f_strap_ru" dir="ltr" /></label><label>العربية<input id="f_strap_ar" dir="rtl" /></label>
+          </fieldset>
+          <label class="check"><input id="f_available" type="checkbox" /> מוצגת באתר</label>
+        </div>
+      </div>
+      <p class="msg" id="editMsg" role="status"></p>
+      <div class="dlg-actions">
+        <button class="btn btn-danger" type="button" id="deleteBtn">מחיקה</button>
+        <span></span>
+        <button class="btn btn-line" type="button" id="cancelBtn">ביטול</button>
+        <button class="btn btn-gold" type="submit" id="saveBtn">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- site settings: contact email for the legal pages (no phone and no address on this site, no logo upload) -->
+  <dialog class="dlg" id="setDlg" aria-labelledby="setTitle">
+    <form id="setForm" method="dialog">
+      <h3 id="setTitle">הגדרות אתר</h3>
+      <div class="edit-grid" style="grid-template-columns: 1fr">
+        <div class="fields">
+          <label>אימייל לפניות (נגישות ופרטיות)<input id="s_email" type="email" dir="ltr" /></label>
+        </div>
+      </div>
+      <p class="msg" id="setMsg" role="status"></p>
+      <div class="dlg-actions">
+        <span></span><span></span>
+        <button class="btn btn-line" type="button" id="setCancel">ביטול</button>
+        <button class="btn btn-gold" type="submit" id="setSave">שמירה</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- pinned version + SRI: the browser refuses the file if a single byte changes -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="data.js?v=20261218a"></script>
+  <script src="admin.js?v=20261218a"></script>
+</body>
+</html>
