@@ -91,7 +91,8 @@ html[dir="rtl"] .lang-sel { background-position: left 10px center; padding: 0 14
 .poster { position: absolute; inset: 0; overflow: hidden; }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
 .poster.gone { visibility: hidden; }
-#still { opacity: 0; transition: opacity .2s ease-out; }
+#still { opacity: 0; transition: opacity .35s ease-out; }
+.loopsrc { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 #still.on { opacity: 1; }
 
 /* stage text: inline-start lower third, beside the watch; the width is set from the camera in film.js */
