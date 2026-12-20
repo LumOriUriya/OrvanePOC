@@ -1,5 +1,6 @@
 // ORVANE scroll film: a pinned canvas scrubs three clips (k1 w1->w2, k2 w2->w3, k3 w3->w4) through smoothstep,
-// At each of the 4 holds a living loop (film/loop/h<n>) plays on the still canvas: hold 1 is a seamless AI video loop of the
+// At each of the 4 holds a living loop (film/loop/h<n>) plays on the still canvas: hold 1 is a AI video clip of the hero still (start image only,
+// ping-ponged with a cosine time curve by tools/loop3.py pp 340 1580 960; parts float, sparks drift, light sweeps) - before that a seamless AI video loop of the
 // hero still, holds 2-4 are AI video loops of their own 4K stills (first = last frame: float, light sweep, drifting sparks), so the scene never freezes.
 // The 4K still stays as the fallback until the loop's first frame is ready. The scrub glides toward the scroll target.
 // Coordinates are in "1920 units" (the 1920x1080 clip frame). The camera is computed per hold so that the headline
