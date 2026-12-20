@@ -143,7 +143,8 @@
         v.addEventListener("playing", () => { dirty = true; });
         stage.appendChild(v); vids[h] = v;
       }
-      v.src = `film/loop/h${h}-${kd}.mp4`;
+      // hold 1 is the hero: the whole watch film (k1 + k2 + k3 + the finished watch), plays by itself from load, no scroll needed
+      v.src = h === 1 ? `film/loop/hero-${kd}.mp4?v=1` : `film/loop/h${h}-${kd}.mp4`;
       v.loaded = false;
     }
   }
@@ -158,6 +159,12 @@
     try { v.currentTime = 0; } catch (e) {}
     const p = v.play(); if (p && p.catch) p.catch(() => {});
   }
+  // autoplay refused (data saver, low-power mode): the hero film starts on the first touch, click or key
+  const kick = () => { const v = vids[1]; if (liveHold === 1 && v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+  ["pointerdown", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, kick, { passive: true }));
+  // reduced motion: the play button on the hero's first frame turns motion on, and the hero film plays
+  const heroPlay = document.querySelector(".hero-play");
+  if (heroPlay) heroPlay.addEventListener("click", () => { if (H.dataset.motion === "off") $("motionBtn").click(); });
   function leaveHold() { if (liveHold && vids[liveHold]) vids[liveHold].pause(); liveHold = 0; }
 
   async function preload() {

@@ -304,3 +304,12 @@ html[lang="he"] .doc h1, html[lang="ar"] .doc h1 { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* reduced motion: the hero film waits on its first frame (the still above) with a play button; it turns motion on and the film plays */
+.hero-play { display: none; }
+html[data-motion="off"] .hero-play { display: grid; place-items: center; position: absolute; left: 50%; top: calc(100vw * 9 / 32); transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 2px solid #fff; background: rgba(10, 10, 10, .62); color: #fff; cursor: pointer; }
+html[data-motion="off"] .seq li[data-h="1"] { position: relative; }
+.hero-play svg { width: 30px; height: 30px; fill: currentColor; margin-inline-start: 4px; }
+html[dir="rtl"] .hero-play svg { margin-inline-start: 0; margin-inline-end: 4px; }
+.hero-play:hover { background: rgba(10, 10, 10, .8); }
+.hero-play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 0 0 7px rgba(0, 0, 0, .7); }
