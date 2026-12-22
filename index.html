@@ -32,8 +32,8 @@
   <link rel="preload" as="image" href="img/w1-1920.webp" imagesrcset="img/w1-1920.webp 1920w, img/w1-3840.webp 3840w" imagesizes="100vw" media="(orientation: landscape)" fetchpriority="high" />
   <link rel="preload" as="image" href="img/w1-m.webp" media="(orientation: portrait)" fetchpriority="high" />
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="fonts/fonts.css?v=20261218a" />
-  <link rel="stylesheet" href="styles.css?v=20261218a" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261222a" />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
 </head>
 <body data-page="home">
   <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -65,40 +65,32 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- THE FILM -->
+    <!-- THE FILM: four chapters, each a plain looping video with its text (no scroll scrubbing) -->
     <section class="film" id="top" aria-labelledby="filmH">
       <h1 class="sr" id="filmH" data-th="h1">Orvane Seconde, assembled in front of you</h1>
-      <div class="pin">
-        <div class="stage" id="stage" aria-hidden="true">
-          <picture class="poster" id="poster">
-            <source media="(orientation: portrait)" srcset="img/w1-m.webp" />
-            <img src="img/w1-1920.webp" srcset="img/w1-1920.webp 1920w, img/w1-3840.webp 3840w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
-          </picture>
-          <canvas id="cv"></canvas>
-          <canvas id="still"></canvas>
-          <div class="stexts" id="stexts">
-            <div class="stext" data-h="1"><p class="sk" aria-hidden="true"><span dir="ltr">1/4</span> <span data-th="st1"></span></p><p class="sh" data-th="s1"></p><p class="sc" data-t="c1"></p></div>
-            <div class="stext" data-h="2"><p class="sk" aria-hidden="true"><span dir="ltr">2/4</span> <span data-th="st2"></span></p><p class="sh" data-th="s2"></p><p class="sc" data-t="c2"></p></div>
-            <div class="stext" data-h="3"><p class="sk" aria-hidden="true"><span dir="ltr">3/4</span> <span data-th="st3"></span></p><p class="sh" data-th="s3"></p><p class="sc" data-t="c3"></p></div>
-            <div class="stext" data-h="4"><p class="sk" aria-hidden="true"><span dir="ltr">4/4</span> <span data-th="st4"></span></p>
-              <ul class="specs"><li data-th="sp1"></li><li data-th="sp2"></li><li data-th="sp3"></li><li data-th="sp4"></li><li data-th="sp5"></li></ul>
-              <p class="sh" data-th="s4"></p>
-            </div>
-          </div>
-          <div class="loader" id="loader"><span class="ld-n" id="ldN" lang="en" dir="ltr">0</span><span class="ld-bar"><i id="ldBar"></i></span></div>
-        </div>
+      <div class="sl-wrap">
         <nav class="slabel" id="slabel" data-ta="aria-label:stagesLabel" aria-label="Film stages">
           <p class="sl-text" aria-hidden="true"><span class="sl-n" id="slN" dir="ltr">1/4</span><span class="sl-name" id="slName" data-th="st1"></span></p>
           <div class="sl-line"><i class="sl-fill" id="slFill"></i><ol></ol></div>
         </nav>
       </div>
-      <!-- the same four stages as text: read by screen readers, and shown as a still sequence when motion is off -->
-      <ol class="seq" id="seq">
-        <li data-h="1"><img data-src="1" alt="" width="1920" height="1080" /><button class="hero-play" type="button" data-ta="aria-label:hero_play" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><div><p class="sq-n" dir="ltr">1/4</p><p class="sh" data-th="s1"></p><p class="sc" data-t="c1"></p></div></li>
-        <li data-h="2"><img data-src="2" alt="" width="1920" height="1080" /><div><p class="sq-n" dir="ltr">2/4</p><p class="sh" data-th="s2"></p><p class="sc" data-t="c2"></p></div></li>
-        <li data-h="3"><img data-src="3" alt="" width="1920" height="1080" /><div><p class="sq-n" dir="ltr">3/4</p><p class="sh" data-th="s3"></p><p class="sc" data-t="c3"></p></div></li>
-        <li data-h="4"><img data-src="4" alt="" width="1920" height="1080" /><div><p class="sq-n" dir="ltr">4/4</p><p class="sh" data-th="s4"></p>
-          <ul class="specs" data-ta="aria-label:spec_label"><li data-th="sp1"></li><li data-th="sp2"></li><li data-th="sp3"></li><li data-th="sp4"></li><li data-th="sp5"></li></ul></div></li>
+      <ol class="chs" id="seq">
+        <li class="ch" data-h="1" id="ch1">
+          <div class="ch-media"><video class="ch-v" data-vp data-q="(orientation: portrait)" data-poster-d="img/w1-1920.webp" data-poster-m="img/w1-m.webp" poster="img/w1-1920.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1" width="1440" height="810"><source media="(orientation: portrait)" src="video/hero-m.mp4" type="video/mp4" /><source src="video/hero-d.mp4" type="video/mp4" /></video><script>(function(v){if(matchMedia("(orientation: portrait)").matches)v.poster=v.dataset.posterM;if(document.documentElement.dataset.motion==="off"){v.removeAttribute("autoplay");v.autoplay=false;v.preload="none";}})(document.currentScript.previousElementSibling);</script><button class="hero-play" type="button" data-ta="aria-label:hero_play" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+          <div class="ch-text"><p class="sk" aria-hidden="true"><span dir="ltr">1/4</span> <span data-th="st1"></span></p><p class="sh" data-th="s1"></p><p class="sc" data-t="c1"></p></div>
+        </li>
+        <li class="ch" data-h="2" id="ch2">
+          <div class="ch-media"><video class="ch-v" data-vp data-q="(orientation: portrait)" data-poster-d="img/w2-1920.webp" data-poster-m="img/w2-m.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1440" height="810"><source media="(orientation: portrait)" src="video/h2-m.mp4" type="video/mp4" /><source src="video/h2-d.mp4" type="video/mp4" /></video></div>
+          <div class="ch-text"><p class="sk" aria-hidden="true"><span dir="ltr">2/4</span> <span data-th="st2"></span></p><p class="sh" data-th="s2"></p><p class="sc" data-t="c2"></p></div>
+        </li>
+        <li class="ch" data-h="3" id="ch3">
+          <div class="ch-media"><video class="ch-v" data-vp data-q="(orientation: portrait)" data-poster-d="img/w3-1920.webp" data-poster-m="img/w3-m.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1440" height="810"><source media="(orientation: portrait)" src="video/h3-m.mp4" type="video/mp4" /><source src="video/h3-d.mp4" type="video/mp4" /></video></div>
+          <div class="ch-text"><p class="sk" aria-hidden="true"><span dir="ltr">3/4</span> <span data-th="st3"></span></p><p class="sh" data-th="s3"></p><p class="sc" data-t="c3"></p></div>
+        </li>
+        <li class="ch" data-h="4" id="ch4">
+          <div class="ch-media"><video class="ch-v" data-vp data-q="(orientation: portrait)" data-poster-d="img/w4-1920.webp" data-poster-m="img/w4-m.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1440" height="810"><source media="(orientation: portrait)" src="video/h4-m.mp4" type="video/mp4" /><source src="video/h4-d.mp4" type="video/mp4" /></video></div>
+          <div class="ch-text"><p class="sk" aria-hidden="true"><span dir="ltr">4/4</span> <span data-th="st4"></span></p><p class="sh" data-th="s4"></p><ul class="specs" data-ta="aria-label:spec_label"><li data-th="sp1"></li><li data-th="sp2"></li><li data-th="sp3"></li><li data-th="sp4"></li><li data-th="sp5"></li></ul></div>
+        </li>
       </ol>
     </section>
 
@@ -189,9 +181,10 @@
     <p class="f-demo" data-th="foot_demo">Demo site by Lumou</p>
   </footer>
 
-  <script src="data.js?v=20261218a"></script>
-  <script src="i18n.js?v=20261218a"></script>
-  <script src="film.js?v=20261218a"></script>
-  <script src="app.js?v=20261218a"></script>
+  <script src="data.js?v=20261222a"></script>
+  <script src="i18n.js?v=20261222a"></script>
+  <script src="vplay.js?v=20261222a"></script>
+  <script src="chapters.js?v=20261222a"></script>
+  <script src="app.js?v=20261222a"></script>
 </body>
 </html>

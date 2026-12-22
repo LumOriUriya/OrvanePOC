@@ -83,22 +83,16 @@ html[dir="rtl"] .lang-sel { background-position: left 10px center; padding: 0 14
 }
 
 /* ---------- the film ---------- */
-.film { position: relative; height: 560vh; background: var(--black); }
-@media (orientation: portrait) { .film { height: 480vh; } }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.stage { position: absolute; inset: 0; background: var(--black); overflow: hidden; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.poster { position: absolute; inset: 0; overflow: hidden; }
-.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
-.poster.gone { visibility: hidden; }
-#still { opacity: 0; transition: opacity .35s ease-out; }
-.loopsrc { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
-#still.on { opacity: 1; }
-
-/* stage text: inline-start lower third, beside the watch; the width is set from the camera in film.js */
-.stexts { position: absolute; inset: 0; pointer-events: none; }
-.stext { position: absolute; bottom: 13vh; inset-inline-start: var(--pad); width: min(32vw, 560px); opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
-.stext.on { opacity: 1; transform: none; }
+.film { position: relative; background: var(--black); overflow-x: clip; }
+/* four chapters in a normal section sequence: a plain looping video at the inline end, its text at the inline start */
+.chs { list-style: none; margin: 0; padding: 0; }
+.ch { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--black); }
+.ch-media { position: absolute; top: 0; bottom: 0; inset-inline-end: 0; width: 68%; }
+.ch-v { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--black);
+  /* the frame melts into the #0A0A0B field on the text side only */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%); mask-image: linear-gradient(to right, transparent 0, #000 24%); }
+html[dir="rtl"] .ch-v { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 24%); mask-image: linear-gradient(to left, transparent 0, #000 24%); }
+.ch-text { position: relative; z-index: 2; margin-inline-start: var(--pad); width: min(32vw, 560px); padding: 120px 0 13vh; }
 .sh { font-family: var(--display); font-weight: 500; font-size: clamp(44px, 6.2vw, 108px); line-height: 1; letter-spacing: -.01em; text-wrap: balance; color: var(--white); }
 html[lang="he"] .sh, html[lang="ar"] .sh { font-weight: 400; line-height: 1.12; }
 html[lang="ar"] .sh { line-height: 1.35; }
@@ -111,7 +105,12 @@ html[lang="ar"] .sh { line-height: 1.35; }
 .specs li:last-child { border-bottom: 1px solid var(--line); }
 .specs bdi { color: var(--white); }
 @media (orientation: portrait) {
-  .stext { inset-inline: 22px 60px; width: auto !important; bottom: max(26px, 3.6svh); }
+  .ch { display: block; min-height: 0; }
+  .ch-media { position: relative; inset: auto; width: 100%; aspect-ratio: 720 / 628; }
+  .ch[data-h="1"] .ch-media { margin-top: 60px; }
+  .ch-v, html[dir="rtl"] .ch-v { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+  .ch-text { width: auto; margin: 0; padding: 0 44px 64px 22px; margin-top: -24px; }
+  html[dir="rtl"] .ch-text { padding: 0 22px 64px 44px; }
   .sh { font-size: clamp(40px, 11.6vw, 64px); }
   .sc { font-size: 14px; margin-top: 10px; }
   .specs { margin-bottom: 12px; font-size: 13px; grid-template-columns: 1fr 1fr; column-gap: 14px; }
@@ -120,8 +119,9 @@ html[lang="ar"] .sh { line-height: 1.35; }
   .specs li:last-child { border-bottom: 0; }
 }
 
-/* stage label: counter + name + 1px progress line, inline end, vertically centred */
-.slabel { position: absolute; inset-inline-end: clamp(14px, 2.6vw, 40px); top: 50%; transform: translateY(-50%); z-index: 3; display: flex; align-items: center; gap: 16px; }
+/* stage label: counter + name + 1px progress line, inline end, vertically centred, sticky over the chapters */
+.sl-wrap { position: absolute; top: 0; bottom: 0; inset-inline-end: clamp(14px, 2.6vw, 40px); z-index: 3; pointer-events: none; }
+.slabel { position: sticky; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 16px; pointer-events: auto; margin-top: 50vh; }
 .sl-text { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13px; line-height: 1.3; color: var(--steel); text-align: end; }
 html[dir="rtl"] .sl-text { align-items: flex-start; }
 .sl-n { color: var(--white); font-variant-numeric: tabular-nums; }
@@ -135,33 +135,11 @@ html[dir="rtl"] .sl-text { align-items: flex-start; }
 .sl-line button[aria-current]::after { width: 17px; margin-left: -8.5px; background: var(--white); }
 @media (orientation: portrait) {
   /* phones: the 1px line stays at the inline-end edge, vertically centred; the counter moves above the headline (.sk) */
-  .slabel { inset-inline-end: 4px; }
+  .sl-wrap { inset-inline-end: 4px; }
   .sl-text { display: none; }
   .sl-line { height: 26svh; }
   .sk { display: block; }
 }
-
-/* loader */
-.loader { position: absolute; left: 50%; bottom: 6vh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity .5s var(--ease); }
-.loader.done { opacity: 0; }
-.ld-n { font-size: 13px; color: var(--steel); font-variant-numeric: tabular-nums; }
-.ld-bar { display: block; width: 120px; height: 1px; background: rgba(201, 205, 210, .2); }
-.ld-bar i { display: block; height: 100%; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
-@media (orientation: portrait) { .loader { bottom: auto; top: 50svh; } }
-
-/* still sequence: screen readers with motion on, visible with motion off */
-.seq { list-style: none; margin: 0; padding: 0; }
-html[data-motion="on"] .seq { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-html[data-motion="off"] .film { height: auto; }
-html[data-motion="off"] .pin { display: none; }
-html[data-motion="off"] .seq { padding: 68px 0 0; }
-html[data-motion="off"] .seq li { position: relative; }
-html[data-motion="off"] .seq img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-/* each still in full, its text below it on the dark field (never over the watch) */
-html[data-motion="off"] .seq li > div { max-width: 760px; padding: 28px var(--pad) 72px; }
-.sq-n { font-size: 13px; color: var(--steel); margin-bottom: 10px; }
-html[data-motion="off"] .seq .sh { font-size: clamp(36px, 4.4vw, 76px); }
-html[data-motion="off"] .seq .specs { margin: 22px 0 0; }
 
 /* ---------- sections ---------- */
 .dial h2, .move h2, .atelier h2, .viewing h2 { font-family: var(--display); font-weight: 500; font-size: clamp(36px, 4.2vw, 68px); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
@@ -307,8 +285,7 @@ html[lang="he"] .doc h1, html[lang="ar"] .doc h1 { font-weight: 400; }
 
 /* reduced motion: the hero film waits on its first frame (the still above) with a play button; it turns motion on and the film plays */
 .hero-play { display: none; }
-html[data-motion="off"] .hero-play { display: grid; place-items: center; position: absolute; left: 50%; top: calc(100vw * 9 / 32); transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 2px solid #fff; background: rgba(10, 10, 10, .62); color: #fff; cursor: pointer; }
-html[data-motion="off"] .seq li[data-h="1"] { position: relative; }
+html[data-motion="off"] .hero-play { display: grid; place-items: center; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; border: 2px solid #fff; background: rgba(10, 10, 10, .62); color: #fff; cursor: pointer; }
 .hero-play svg { width: 30px; height: 30px; fill: currentColor; margin-inline-start: 4px; }
 html[dir="rtl"] .hero-play svg { margin-inline-start: 0; margin-inline-end: 4px; }
 .hero-play:hover { background: rgba(10, 10, 10, .8); }

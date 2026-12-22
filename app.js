@@ -16,7 +16,7 @@
   });
 
   // ---------- header ----------
-  const hdr = $("hdr"), film = document.querySelector(".film");
+  const hdr = $("hdr"), film = document.getElementById("ch1");
   function hdrState() {
     const solid = H.dataset.motion === "off" ? window.scrollY > 8 : film.getBoundingClientRect().bottom <= 70;
     hdr.classList.toggle("solid", solid);
@@ -35,21 +35,12 @@
 
   // ---------- motion control ----------
   const mBtn = $("motionBtn");
-  function seqImages() {
-    document.querySelectorAll("#seq img[data-src]").forEach((im) => {
-      const n = im.dataset.src;
-      im.srcset = `img/w${n}-1920.webp 1920w, img/w${n}-3840.webp 3840w`;
-      im.sizes = "100vw"; im.loading = "lazy"; im.decoding = "async";
-      im.src = `img/w${n}-1920.webp`;
-      im.removeAttribute("data-src");
-    });
-  }
   function motion(m, save) {
     H.dataset.motion = m;
     if (save) { try { localStorage.setItem("siteMotion", m); } catch (e) {} }
     mBtn.textContent = t(m === "on" ? "motion_on" : "motion_off");
     mBtn.setAttribute("aria-pressed", String(m === "on"));
-    if (m === "off") { window.OrvaneFilm.stop(); seqImages(); } else window.OrvaneFilm.start();
+    if (m === "off") window.OrvaneFilm.stop(); else window.OrvaneFilm.start();
     hdrState();
   }
   mBtn.addEventListener("click", () => motion(H.dataset.motion === "on" ? "off" : "on", true));
